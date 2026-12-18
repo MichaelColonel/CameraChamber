@@ -966,8 +966,8 @@ void CameraProfilesDialog::addBeamProfilesToServer(std::shared_ptr< THttpServer 
 //  server->Register("/", d->padPseudo2D.get());
   QByteArray bytesStr = QByteArray(1, '/') + cameraID.toLatin1();
   const char* id_str = bytesStr.data();
-///  server->Register(id_str, d->padHorizontalProfile.get());
-///  server->Register(id_str, d->padVerticalProfile.get());
+  server->Register(id_str, d->padHorizontalProfile.get());
+  server->Register(id_str, d->padVerticalProfile.get());
 ///  server->Register(id_str, d->ui->RootCanvas_Current2D->getGridPad());
 ///  server->Register(id_str, d->ui->RootCanvas_Integrated2D->getGridPad());
 //  server->Register(id_str, d->padPseudo2D.get());

@@ -993,7 +993,7 @@ void MainWindow::onHttpServerActionTriggered()
 
   while (iter != cameraDeviceProfilesMap.end())
   {
-//    QString id = iter.key();
+    QString id = iter.key();
     CameraDeviceProfilesPair& deviceProfiles = iter.value();
     CameraProfilesDialog* profilesDialog = deviceProfiles.second;
 //    if (profilesDialog)

@@ -1148,7 +1148,7 @@ void BeamPathProfileDialog::addBeamProfilesToServer(std::shared_ptr< THttpServer
   server->Register("/", d->padScanningProfiles.get());
   server->SetItemField("/","_monitoring","1000");
   server->SetItemField("/","_layout","grid3x2");
-  server->SetItemField("/","_drawitem","[Camera2/pHorProf,Camera2/pVerProf,BeamPathTable1,Camera4/pHorProf,Camera4/pVerProf,BeamPathTable2]");
+  server->SetItemField("/","_drawitem","[Camera1/pHorProf,Camera1/pVerProf,BeamPathTable1,Camera6/pHorProf,Camera6/pVerProf,BeamPathTable2]");
 //  server->SetItemField("/","_layout","simple");
 //  server->SetItemField("/","_drawitem","[Scanning2D]");
 }

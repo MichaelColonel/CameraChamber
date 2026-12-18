@@ -82,8 +82,8 @@ HttpServerDialog::HttpServerDialog(std::shared_ptr< THttpServer >& server, QWidg
   }
   else
   {
-    d->httpServer = std::shared_ptr< THttpServer >(new THttpServer("http:8080"));
-//    d->httpServer = std::shared_ptr< THttpServer >(new THttpServer("http:10.163.1.39:8080?loopback"));
+//    d->httpServer = std::shared_ptr< THttpServer >(new THttpServer("http:8080"));
+    d->httpServer = std::shared_ptr< THttpServer >(new THttpServer("http:10.163.1.31:8080?loopback"));
 //    d->httpServer->SetJSROOT("https://jsroot.gsi.de/latest/");
 
     // register histograms
