@@ -860,9 +860,8 @@ void CameraProfilesDialog::onUpdateProfilesClicked()
   {
     d->padHorizontalProfile->GetListOfPrimitives()->Remove(d->graphHorizontalProfile.get());
   }
-  TGraph* gr2 = d->camera->createProfile(CameraProfileType::PROFILE_HORIZONTAL, false);
-//  qDebug() << Q_FUNC_INFO << "HorizProfile size: " << gr2->GetN();
-  d->graphHorizontalProfile.reset(gr2);
+  gr = d->camera->createProfile(CameraProfileType::PROFILE_HORIZONTAL, false);
+  d->graphHorizontalProfile.reset(gr);
 
   d->graphHorizontalProfile->SetLineColor(kRed);
   d->graphHorizontalProfile->SetLineWidth(2);

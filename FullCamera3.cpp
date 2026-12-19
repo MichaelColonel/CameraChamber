@@ -56,6 +56,15 @@ FullCamera3::FullCamera3(const AbstractCamera::CameraDeviceData& data, QObject *
   d_ptr(new FullCamera3Private(*this))
 {
   Q_D(FullCamera3);
+  ChipChannelPair& refAdcV = this->getReferenceAdcVerticalChipChannel();
+  ChipChannelPair& refAdcH = this->getReferenceAdcHorizontalChipChannel();
+  ChipChannelPair& refAmpV = this->getReferenceAmplitudeVerticalChipChannel();
+  ChipChannelPair& refAmpH = this->getReferenceAmplitudeHorizontalChipChannel();
+
+  refAdcV = std::make_pair(5, 15); // vert prof
+  refAdcH = std::make_pair(2, 15); // horiz prof
+  refAmpV = std::make_pair(5, 15); // vert prof
+  refAmpH = std::make_pair(2, 15); // horiz prof
 }
 
 FullCamera3::~FullCamera3()
@@ -68,6 +77,82 @@ void FullCamera3::processDataCounts(bool fullChipCalibration, bool splitData,
 {
   Q_UNUSED(fullChipCalibration);
   FullCamera::processDataCounts(false, splitData, integType, profileType);
+}
+
+TGraph* FullCamera3::createProfile(CameraProfileType profileType, bool withErrors)
+{
+  Q_D(FullCamera3);
+
+  const std::vector< double >& vertProfStrips = this->getVerticalProfileStripsNumbers();
+  const std::vector< double >& horizProfStrips = this->getHorizontalProfileStripsNumbers();
+  const std::vector< double >& vertProfData = this->getVerticalProfile();
+  const std::vector< double >& horizProfData = this->getHorizontalProfile();
+
+  TGraph* profile = nullptr;
+  switch (profileType)
+  {
+  case CameraProfileType::PROFILE_VERTICAL:
+    {
+      if (withErrors)
+      {
+        profile = new TGraphErrors(vertProfData.size());
+      }
+      else
+      {
+        profile = new TGraph(vertProfData.size());
+      }
+      double halfSizeVert = *std::max_element(vertProfStrips.begin(), vertProfStrips.end()) / 2.;
+      for (Int_t i = 0; i < vertProfData.size(); ++i)
+      {
+        profile->SetPoint(i, Double_t(vertProfStrips[i] - halfSizeVert), Double_t(vertProfData[i]));
+      }
+      this->updateProfiles(profile, nullptr, withErrors);
+    }
+    break;
+  case CameraProfileType::PROFILE_HORIZONTAL:
+    {
+      if (withErrors)
+      {
+        profile = new TGraphErrors(horizProfData.size());
+      }
+      else
+      {
+        profile = new TGraph(horizProfData.size());
+      }
+      double halfSizeHoriz = *std::max_element(horizProfStrips.begin(), horizProfStrips.end()) / 2.;
+      for (Int_t i = 0; i < horizProfData.size(); ++i)
+      {
+        profile->SetPoint(i, Double_t(horizProfStrips[i] - halfSizeHoriz), Double_t(horizProfData[i]));
+      }
+      this->updateProfiles(nullptr, profile, withErrors);
+    }
+    break;
+  default:
+    break;
+  }
+  return profile;
+/*
+  Q_D(FullCamera3);
+
+  size_t vertProfSize = this->getVerticalProfile().size();
+  size_t horizProfSize = this->getHorizontalProfile().size();
+
+  TGraph* profile = nullptr;
+  switch (profileType)
+  {
+  case CameraProfileType::PROFILE_VERTICAL:
+    profile = (withErrors) ? new TGraphErrors(vertProfSize) : new TGraph(vertProfSize);
+    this->updateProfiles(profile, nullptr, withErrors);
+    break;
+  case CameraProfileType::PROFILE_HORIZONTAL:
+    profile = (withErrors) ? new TGraphErrors(horizProfSize) : new TGraph(horizProfSize);
+    this->updateProfiles(nullptr, profile, withErrors);
+    break;
+  default:
+    break;
+  }
+  return profile;
+*/
 }
 
 void FullCamera3::updateProfiles(TGraph* vertProfile, TGraph* horizProfile, bool withErrors)
