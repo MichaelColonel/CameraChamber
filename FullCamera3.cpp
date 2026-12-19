@@ -96,6 +96,10 @@ void FullCamera3::updateProfiles(TGraph* vertProfile, TGraph* horizProfile, bool
       vertProfile->SetPoint(i, Double_t(vertProfStrips[i] - halfSizeVert), Double_t(vertProfData[i]));
     }
   }
+  else
+  {
+    qDebug() << Q_FUNC_INFO << ": VertProfile is invalid";
+  }
 
   if (horizProf)
   {
@@ -104,6 +108,10 @@ void FullCamera3::updateProfiles(TGraph* vertProfile, TGraph* horizProfile, bool
     {
       horizProfile->SetPoint(i, Double_t(horizProfStrips[i] - halfSizeHoriz), Double_t(horizProfData[i]));
     }
+  }
+  else
+  {
+    qDebug() << Q_FUNC_INFO << ": HorizProfile is invalid";
   }
 }
 

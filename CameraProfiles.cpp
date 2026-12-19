@@ -275,6 +275,20 @@ double CameraProfiles::GetNorm(TGraph* profile)
   return norm;
 }
 
+double CameraProfiles::GetNormRevX(TGraph* profile)
+{
+  int size = profile->GetN();
+  double norm = 0.;
+  for(int i = 0; i < size - 1; ++i)
+  {
+    double x1 = 0, y1 = 0, x2 = 0, y2 = 0;
+    profile->GetPoint(i, x1, y1);
+    profile->GetPoint(i + 1, x2, y2);
+    norm += .5 * (y2 + y1) / (x1 - x2);
+  }
+  return norm;
+}
+
 double CameraProfiles::GetMean(TGraph* profile, double norm)
 {
   int size = profile->GetN();
@@ -307,6 +321,26 @@ double CameraProfiles::GetSigma(TGraph* profile, double mean, double norm)
     return -1.;
   }
   return std::sqrt(var / norm);
+}
+
+double CameraProfiles::GetSigmaRevX(TGraph* profile, double mean, double norm)
+{
+    int size = profile->GetN();
+    double var = 0;
+    for(int i = 0; i < size - 1; ++i)
+    {
+        double x1 = 0, y1 = 0, x2 = 0, y2 = 0;
+        profile->GetPoint(i, x1, y1);
+        profile->GetPoint(i + 1, x2, y2);
+        double p1 = (x1 - mean) * (x1 - mean);
+        double p2 = (x2 - mean) * (x2 - mean);
+        var += .5 * (p1 * y1 + p2 * y2) / (x1 - x2);
+    }
+    if (var < 0. || (var > 0. && norm < 0.))
+    {
+        return -1.;
+    }
+    return std::sqrt(var / norm);
 }
 
 void CameraProfiles::ReverseProfileValues(TH1* h)
@@ -415,9 +449,11 @@ void CameraProfiles::ProcessBeamPathProfile(TGraph* profile)
   {
     Double_t x, y;
     profile->GetPoint(i, x, y);
+//    y = profile->GetPointY(i);
     constexpr Double_t thres = 3.;
-    Double_t new_y = (y < thres) ? 0. : y;
+    Double_t new_y = (std::abs(y) < thres) ? 0. : y;
     profile->SetPoint(i, x, new_y);
+//    profile->SetPointY(i, new_y);
   }
 }
 
@@ -429,11 +465,19 @@ BeamProfileArray CameraProfiles::GetProfilesParameters(TGraph* profileX, TGraph*
   if (std::abs(normX) > DBL_EPSILON)
   {
     bp[0] = CameraProfiles::GetMean(profileX, normX);
-    sigmaX = CameraProfiles::GetSigma(profileX, bp[0], normX);
+    if (normX < 0.)
+    {
+      sigmaX = CameraProfiles::GetSigmaRevX(profileX, bp[0], -1. * normX);
+    }
+    else
+    {
+      sigmaX = CameraProfiles::GetSigma(profileX, bp[0], normX);
+    }
   }
 
   double normY = CameraProfiles::GetNorm(profileY);
   double sigmaY = -1.;
+//  qDebug() << ": NormX, NormY: " << normX << normY;
   if (std::abs(normY) > DBL_EPSILON)
   {
     bp[1] = CameraProfiles::GetMean(profileY, normY);
@@ -508,6 +552,7 @@ TLatex* CameraProfiles::createBeamPathTable(int timeStepMs, int totalSteps, QDat
     QString val4 = QObject::tr("%1").arg(6. * pBegin[3], 5, 'f', 1, QChar(' '));
 
     latexTable->DrawLatex(.0, pos[step], integrTime.toLatin1().data());
+    qDebug() << Q_FUNC_INFO << "Profile data: " << pBegin[0] << pBegin[1] << pBegin[2] << pBegin[3];
     if (pBegin[2] >= 0. && pBegin[3] >= 0. && profilesAreWithBeam)
     {
       latexTable->DrawLatex(.3, pos[step], val1.toLatin1().data());
@@ -548,6 +593,7 @@ BeamProfileMap CameraProfiles::createBeamProfileMap(int timeStepMs, int totalSte
     CameraProfiles::ReverseProfileValues(profileH);
 
     BeamProfileArray pBegin = CameraProfiles::GetProfilesParameters(profileH, profileV);
+
     bool profilesAreWithBeam = !(CheckNoBeamProfile(profileH) || CheckNoBeamProfile(profileV));
 
     delete profileV;

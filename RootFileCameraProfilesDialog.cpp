@@ -749,10 +749,10 @@ void RootFileCameraProfilesDialogPrivate::updateTimeIntensityProfiles()
     ProfileRepresentationType::CHARGE);
   if (horizGraph && vertGraph)
   {
-    horizGraph->SetTitle("Horizontal;Time (ms);Charge (pF)");
+    horizGraph->SetTitle("Horizontal;Time (ms);Charge (pC)");
     horizGraph->SetLineColor(kRed);
     horizGraph->SetLineWidth(2);
-    vertGraph->SetTitle("Vertical;Time (ms);Charge (pF)");
+    vertGraph->SetTitle("Vertical;Time (ms);Charge (pC)");
     vertGraph->SetLineColor(kBlue);
     vertGraph->SetLineWidth(2);
 

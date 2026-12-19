@@ -50,8 +50,10 @@ public:
   static int GetProfileBin(TH1* h, double pos);
 
   static double GetNorm(TGraph* profile);
+  static double GetNormRevX(TGraph* profile);
   static double GetMean(TGraph* profile, double norm);
   static double GetSigma(TGraph* profile, double mean, double norm);
+  static double GetSigmaRevX(TGraph* profile, double mean, double norm);
 
   static void ReverseProfileValues(TH1* h);
   static void ReverseProfileValues(TGraph* h);

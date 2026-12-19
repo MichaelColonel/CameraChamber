@@ -106,6 +106,7 @@ private slots:
   void onHttpServerActionTriggered();
   void onBeamActionTriggered();
   void onTestBeamPathClicked();
+  void onStartAcquisitionClicked();
 
 private:
   void updateUiState();

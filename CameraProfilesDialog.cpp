@@ -542,6 +542,7 @@ void CameraProfilesDialog::setCameraDevice(AbstractCamera* cam)
   d->padHorizontalProfile->Draw();
   d->padHorizontalProfile->cd();
 
+  qDebug() << Q_FUNC_INFO << ": Camera " << d->camera->getCameraData().ID;
   prof = d->camera->createProfile(CameraProfileType::PROFILE_HORIZONTAL, false);
   d->graphHorizontalProfile.reset(prof);
   d->graphHorizontalProfile->SetLineColor(kRed);
@@ -842,6 +843,7 @@ void CameraProfilesDialog::onUpdateProfilesClicked()
   }
 
   TGraph* gr = d->camera->createProfile(CameraProfileType::PROFILE_VERTICAL, false);
+//  qDebug() << Q_FUNC_INFO << "VertProfile size: " << gr->GetN();
   d->graphVerticalProfile.reset(gr);
 
   d->graphVerticalProfile->SetLineColor(kRed);
@@ -858,8 +860,9 @@ void CameraProfilesDialog::onUpdateProfilesClicked()
   {
     d->padHorizontalProfile->GetListOfPrimitives()->Remove(d->graphHorizontalProfile.get());
   }
-  gr = d->camera->createProfile(CameraProfileType::PROFILE_HORIZONTAL, false);
-  d->graphHorizontalProfile.reset(gr);
+  TGraph* gr2 = d->camera->createProfile(CameraProfileType::PROFILE_HORIZONTAL, false);
+//  qDebug() << Q_FUNC_INFO << "HorizProfile size: " << gr2->GetN();
+  d->graphHorizontalProfile.reset(gr2);
 
   d->graphHorizontalProfile->SetLineColor(kRed);
   d->graphHorizontalProfile->SetLineWidth(2);

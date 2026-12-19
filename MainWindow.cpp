@@ -201,6 +201,8 @@ MainWindow::MainWindow(QWidget *parent)
     this, SLOT(onBeamActionTriggered()));
   QObject::connect(this->ui->PushButton_TestBeamPath, SIGNAL(clicked()),
     this, SLOT(onTestBeamPathClicked()));
+  QObject::connect(this->ui->PushButton_StartAcquisition, SIGNAL(clicked()),
+    this, SLOT(onStartAcquisitionClicked()));
 
   QObject::connect(this->initiationTimer.data(), SIGNAL(timeout()),
     this, SLOT(onCameraFirstContactTimeout()));
@@ -1062,6 +1064,25 @@ void MainWindow::onTestBeamPathClicked()
   if (beamPathProfile)
   {
     beamPathProfile->onTestBeamPathClicked();
+  }
+}
+
+void MainWindow::onStartAcquisitionClicked()
+{
+  QString id_camera1 = this->ui->ComboBox_BeamPathCamera1->currentText();
+  QString id_camera2 = this->ui->ComboBox_BeamPathCamera2->currentText();
+
+  AbstractCamera* camera1 = this->getCamera(id_camera1);
+  AbstractCamera* camera2 = this->getCamera(id_camera2);
+  if (camera1)
+  {
+    QByteArray com = camera1->getStartAcquisitionCommand();
+    camera1->writeCommand(com);
+  }
+  if (camera2)
+  {
+    QByteArray com = camera2->getStartAcquisitionCommand();
+    camera2->writeCommand(com);
   }
 }
 
