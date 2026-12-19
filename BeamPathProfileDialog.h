@@ -60,6 +60,7 @@ public Q_SLOTS:
   void onResetCalibrationClicked();
   void onResetScanningClicked();
   void onResetIntegrationClicked();
+  void onTestBeamPathClicked();
 
 protected:
   QScopedPointer< BeamPathProfileDialogPrivate > d_ptr;

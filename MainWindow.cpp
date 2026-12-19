@@ -199,6 +199,8 @@ MainWindow::MainWindow(QWidget *parent)
     this, SLOT(onOnceTimeExternalStartClicked()));
   QObject::connect(this->ui->PushButton_ShowBeamPathProfilesDialog, SIGNAL(clicked()),
     this, SLOT(onBeamActionTriggered()));
+  QObject::connect(this->ui->PushButton_TestBeamPath, SIGNAL(clicked()),
+    this, SLOT(onTestBeamPathClicked()));
 
   QObject::connect(this->initiationTimer.data(), SIGNAL(timeout()),
     this, SLOT(onCameraFirstContactTimeout()));
@@ -1051,6 +1053,15 @@ void MainWindow::onBeamActionTriggered()
   {
     beamPathProfile->show();
     beamPathProfile->raise();
+  }
+}
+
+void MainWindow::onTestBeamPathClicked()
+{
+  qDebug() << Q_FUNC_INFO << "Test beam path";
+  if (beamPathProfile)
+  {
+    beamPathProfile->onTestBeamPathClicked();
   }
 }
 

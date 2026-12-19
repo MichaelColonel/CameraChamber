@@ -105,6 +105,7 @@ private slots:
   void onCameraSettingsActionTriggered();
   void onHttpServerActionTriggered();
   void onBeamActionTriggered();
+  void onTestBeamPathClicked();
 
 private:
   void updateUiState();
@@ -116,7 +117,7 @@ private:
   void updateAcquisitionParameters(AbstractCamera* cameraDevice);
 
 protected:
-  void closeEvent(QCloseEvent*);
+  void closeEvent(QCloseEvent*) override;
 
   AbstractCamera* getCamera(const QString& cameraID) const;
   CameraProfilesDialog* getProfiles(const QString& cameraID) const;

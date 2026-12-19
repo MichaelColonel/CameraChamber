@@ -42,6 +42,7 @@
 
 #include "AbstractCamera.h"
 #include "BeamPathTableModel.h"
+#include "CameraProfiles.h"
 
 #include <iomanip>
 #include <sstream>
@@ -1027,6 +1028,8 @@ BeamPathProfileDialog::BeamPathProfileDialog(QWidget *parent) :
   d->padScanningProfiles->SetGrid();
   d->padScanningProfiles->Draw();
 
+  d->ui->RootCanvas_BeamPath->getCanvas()->SetName("BeamPathCanvas");
+
   this->setWindowTitle(tr("Beam Path and Profile Dialog"));
   this->setWindowFlag(Qt::WindowMaximizeButtonHint, true);
   d->ui->TableView_BeamPath->setModel(d->beamPathModel.data());
@@ -1141,16 +1144,17 @@ void BeamPathProfileDialog::addBeamProfilesToServer(std::shared_ptr< THttpServer
     return;
   }
   d->httpServer = server;
-  server->Register("/", d->padBeamPathTable1.get());
-  server->Register("/", d->padBeamPathTable2.get());
-  server->Register("/", d->padCalibration2D.get());
-  server->Register("/", d->padScanning2D.get());
-  server->Register("/", d->padScanningProfiles.get());
+//  server->Register("/", d->padBeamPathTable1.get());
+//  server->Register("/", d->padBeamPathTable2.get());
+//  server->Register("/", d->padCalibration2D.get());
+//  server->Register("/", d->padScanning2D.get());
+//  server->Register("/", d->padScanningProfiles.get());
+  server->Register("/", d->ui->RootCanvas_BeamPath->getCanvas());
   server->SetItemField("/","_monitoring","1000");
-  server->SetItemField("/","_layout","grid3x2");
-  server->SetItemField("/","_drawitem","[Camera1/pHorProf,Camera1/pVerProf,BeamPathTable1,Camera6/pHorProf,Camera6/pVerProf,BeamPathTable2]");
-//  server->SetItemField("/","_layout","simple");
-//  server->SetItemField("/","_drawitem","[Scanning2D]");
+//  server->SetItemField("/","_layout","grid3x2");
+//  server->SetItemField("/","_drawitem","[Camera1/pHorProf,Camera1/pVerProf,BeamPathTable1,Camera6/pHorProf,Camera6/pVerProf,BeamPathTable2]");
+  server->SetItemField("/","_layout","simple");
+  server->SetItemField("/","_drawitem","[BeamPathCanvas]");
 }
 
 void BeamPathProfileDialog::processCameraProfiles(const QString &cameraID)
@@ -1350,6 +1354,66 @@ void BeamPathProfileDialog::onResetScanningClicked()
 void BeamPathProfileDialog::onResetIntegrationClicked()
 {
   Q_D(BeamPathProfileDialog);
+}
+
+void BeamPathProfileDialog::onTestBeamPathClicked()
+{
+  Q_D(BeamPathProfileDialog);
+
+  constexpr int integrTime100Ms = 100;
+
+  QDateTime dt = QDateTime::currentDateTime();
+
+  TGraph* beginHorizontalGraph = nullptr;
+  TGraph* endHorizontalGraph = nullptr;
+  TGraph* beginVerticalGraph = nullptr;
+  TGraph* endVerticalGraph = nullptr;
+
+  AbstractCamera* cam1 = d->camera1();
+  AcquisitionParameters cam1Params = cam1->getAcquisitionParameters();
+  int pedMinCam1 = 10;
+  int pedMaxCam1 = 100;
+  int sigMinCam1 = 101;
+  int sigMaxCam1 = 1001;
+  int& integrTimeCam1 = cam1Params.IntegrationTimeMs;
+
+  cam1->getPedestalSignalGate(pedMinCam1, pedMaxCam1, sigMinCam1, sigMaxCam1);
+  qDebug() << Q_FUNC_INFO << "Camera1: " << pedMinCam1 << pedMaxCam1 << sigMinCam1 << sigMaxCam1;
+
+  cam1->processDataCounts(false, false, IntegratorType::AB, ProfileRepresentationType::CHARGE);
+  beginHorizontalGraph = cam1->createProfile(CameraProfileType::PROFILE_HORIZONTAL);
+  beginVerticalGraph = cam1->createProfile(CameraProfileType::PROFILE_VERTICAL);
+
+  AbstractCamera* cam2 = d->camera2();
+  AcquisitionParameters cam2Params = cam2->getAcquisitionParameters();
+  int pedMinCam2 = 10;
+  int pedMaxCam2 = 100;
+  int sigMinCam2 = 101;
+  int sigMaxCam2 = 1001;
+  int& integrTimeCam2 = cam2Params.IntegrationTimeMs;
+
+  cam2->getPedestalSignalGate(pedMinCam2, pedMaxCam2, sigMinCam2, sigMaxCam2);
+  qDebug() << Q_FUNC_INFO << "Camera2: " << pedMinCam2 << pedMaxCam2 << sigMinCam2 << sigMaxCam2;
+
+  cam2->processDataCounts(false, false, IntegratorType::AB, ProfileRepresentationType::CHARGE);
+  endHorizontalGraph = cam2->createProfile(CameraProfileType::PROFILE_HORIZONTAL);
+  endVerticalGraph = cam2->createProfile(CameraProfileType::PROFILE_VERTICAL);
+
+  d->ui->RootCanvas_BeamPath->updateProfiles(beginHorizontalGraph, beginVerticalGraph,
+    endHorizontalGraph, endVerticalGraph);
+
+  d->ui->RootCanvas_BeamPath->updateBeamPathTables(cam1, cam2, dt, dt, integrTime100Ms);
+
+  CameraProfiles beginProfs(cam1);
+  int totalStepsMsCam1 = (sigMaxCam1 - sigMinCam1) / integrTimeCam1;
+  qDebug() << Q_FUNC_INFO << "Camera1 integration time params: " << integrTimeCam1 << totalStepsMsCam1;
+  BeamProfileMap cam1ProfMap = beginProfs.createBeamProfileMap(integrTimeCam1, totalStepsMsCam1);
+
+
+  CameraProfiles endProfs(cam2);
+  int totalStepsMsCam2 = (sigMaxCam2 - sigMinCam2) / integrTimeCam2;
+  qDebug() << Q_FUNC_INFO << "Camera2 integration time params: " << integrTimeCam2 << totalStepsMsCam2;
+  BeamProfileMap cam2ProfMap = endProfs.createBeamProfileMap(integrTimeCam2, totalStepsMsCam2);
 }
 
 QT_END_NAMESPACE
