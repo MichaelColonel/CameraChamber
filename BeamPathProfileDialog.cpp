@@ -1178,7 +1178,8 @@ void BeamPathProfileDialog::processCameraProfiles(const QString &cameraID)
   if (d->camerasProfilesReady.first && d->camerasProfilesReady.second)
   {
     // get profiles data, start processing of beam path, calibration, scanning
-    d->calculateBeamPath();
+//    d->calculateBeamPath();
+    this->onTestBeamPathClicked();
     d->calculateScanning();
     d->camerasProfilesReady.first = false;
     d->camerasProfilesReady.second = false;
@@ -1393,7 +1394,7 @@ void BeamPathProfileDialog::onTestBeamPathClicked()
   int& integrTimeCam2 = cam2Params.IntegrationTimeMs;
 
   cam2->getPedestalSignalGate(pedMinCam2, pedMaxCam2, sigMinCam2, sigMaxCam2);
-  qDebug() << Q_FUNC_INFO << "Camera2: " << pedMinCam2 << pedMaxCam2 << sigMinCam2 << sigMaxCam2;
+//  qDebug() << Q_FUNC_INFO << "Camera2: " << pedMinCam2 << pedMaxCam2 << sigMinCam2 << sigMaxCam2;
 
   cam2->processDataCounts(false, false, IntegratorType::AB, ProfileRepresentationType::CHARGE);
   endHorizontalGraph = cam2->createProfile(CameraProfileType::PROFILE_HORIZONTAL);
@@ -1406,13 +1407,13 @@ void BeamPathProfileDialog::onTestBeamPathClicked()
 
   CameraProfiles beginProfs(cam1);
   int totalStepsMsCam1 = (sigMaxCam1 - sigMinCam1) / integrTimeCam1;
-  qDebug() << Q_FUNC_INFO << "Camera1 integration time params: " << integrTimeCam1 << totalStepsMsCam1;
+//  qDebug() << Q_FUNC_INFO << "Camera1 integration time params: " << integrTimeCam1 << totalStepsMsCam1;
   BeamProfileMap cam1ProfMap = beginProfs.createBeamProfileMap(integrTimeCam1, totalStepsMsCam1);
 
 
   CameraProfiles endProfs(cam2);
   int totalStepsMsCam2 = (sigMaxCam2 - sigMinCam2) / integrTimeCam2;
-  qDebug() << Q_FUNC_INFO << "Camera2 integration time params: " << integrTimeCam2 << totalStepsMsCam2;
+//  qDebug() << Q_FUNC_INFO << "Camera2 integration time params: " << integrTimeCam2 << totalStepsMsCam2;
   BeamProfileMap cam2ProfMap = endProfs.createBeamProfileMap(integrTimeCam2, totalStepsMsCam2);
 }
 
