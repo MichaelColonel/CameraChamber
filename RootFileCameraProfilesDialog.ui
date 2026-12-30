@@ -3,7 +3,7 @@
  <class>RootFileCameraProfilesDialog</class>
  <widget class="QDialog" name="RootFileCameraProfilesDialog">
   <property name="windowModality">
-   <enum>Qt::WindowModality::NonModal</enum>
+   <enum>Qt::NonModal</enum>
   </property>
   <property name="geometry">
    <rect>
@@ -32,11 +32,8 @@
    </item>
    <item row="3" column="0" colspan="4">
     <widget class="QDialogButtonBox" name="buttonBox">
-     <property name="orientation">
-      <enum>Qt::Orientation::Horizontal</enum>
-     </property>
      <property name="standardButtons">
-      <set>QDialogButtonBox::StandardButton::Close</set>
+      <set>QDialogButtonBox::NoButton</set>
      </property>
     </widget>
    </item>
@@ -55,14 +52,14 @@
       </size>
      </property>
      <property name="selectionMode">
-      <enum>QAbstractItemView::SelectionMode::MultiSelection</enum>
+      <enum>QAbstractItemView::NoSelection</enum>
      </property>
     </widget>
    </item>
    <item row="0" column="2" rowspan="2">
     <widget class="QTabWidget" name="tabWidget">
      <property name="currentIndex">
-      <number>0</number>
+      <number>3</number>
      </property>
      <widget class="QWidget" name="tabProfiles">
       <attribute name="title">
@@ -84,23 +81,23 @@
            </property>
            <layout class="QGridLayout" name="gridLayout_9">
             <item row="0" column="0">
-             <widget class="ctkRangeWidget" name="RangeWidget_Pedestal">
-              <property name="decimals">
+             <widget class="ctkRangeWidget" name="RangeWidget_Pedestal" native="true">
+              <property name="decimals" stdset="0">
                <number>0</number>
               </property>
-              <property name="singleStep">
+              <property name="singleStep" stdset="0">
                <double>2.000000000000000</double>
               </property>
-              <property name="maximum">
+              <property name="maximum" stdset="0">
                <double>2000.000000000000000</double>
               </property>
-              <property name="maximumValue">
+              <property name="maximumValue" stdset="0">
                <double>0.000000000000000</double>
               </property>
-              <property name="suffix">
+              <property name="suffix" stdset="0">
                <string> ms</string>
               </property>
-              <property name="autoSpinBoxWidth">
+              <property name="autoSpinBoxWidth" stdset="0">
                <bool>false</bool>
               </property>
              </widget>
@@ -121,23 +118,23 @@
            </property>
            <layout class="QGridLayout" name="gridLayout_10">
             <item row="0" column="0">
-             <widget class="ctkRangeWidget" name="RangeWidget_Signal">
-              <property name="decimals">
+             <widget class="ctkRangeWidget" name="RangeWidget_Signal" native="true">
+              <property name="decimals" stdset="0">
                <number>0</number>
               </property>
-              <property name="singleStep">
+              <property name="singleStep" stdset="0">
                <double>2.000000000000000</double>
               </property>
-              <property name="maximum">
+              <property name="maximum" stdset="0">
                <double>2000.000000000000000</double>
               </property>
-              <property name="maximumValue">
+              <property name="maximumValue" stdset="0">
                <double>0.000000000000000</double>
               </property>
-              <property name="suffix">
+              <property name="suffix" stdset="0">
                <string> ms</string>
               </property>
-              <property name="autoSpinBoxWidth">
+              <property name="autoSpinBoxWidth" stdset="0">
                <bool>false</bool>
               </property>
              </widget>
@@ -189,14 +186,14 @@
           </widget>
          </item>
          <item row="1" column="1">
-          <widget class="ctkSliderWidget" name="SliderWidget_Channel">
-           <property name="decimals">
+          <widget class="ctkSliderWidget" name="SliderWidget_Channel" native="true">
+           <property name="decimals" stdset="0">
             <number>0</number>
            </property>
-           <property name="minimum">
+           <property name="minimum" stdset="0">
             <double>1.000000000000000</double>
            </property>
-           <property name="maximum">
+           <property name="maximum" stdset="0">
             <double>32.000000000000000</double>
            </property>
           </widget>
@@ -222,14 +219,14 @@
           </widget>
          </item>
          <item row="0" column="1">
-          <widget class="ctkSliderWidget" name="SliderWidget_Chip">
-           <property name="decimals">
+          <widget class="ctkSliderWidget" name="SliderWidget_Chip" native="true">
+           <property name="decimals" stdset="0">
             <number>0</number>
            </property>
-           <property name="minimum">
+           <property name="minimum" stdset="0">
             <double>1.000000000000000</double>
            </property>
-           <property name="maximum">
+           <property name="maximum" stdset="0">
             <double>12.000000000000000</double>
            </property>
           </widget>
@@ -291,11 +288,7 @@
        <item row="1" column="0">
         <layout class="QHBoxLayout" name="horizontalLayout_3">
          <item>
-          <widget class="QSlider" name="HorizontalSlider_FramesRange">
-           <property name="orientation">
-            <enum>Qt::Orientation::Horizontal</enum>
-           </property>
-          </widget>
+          <widget class="QSlider" name="HorizontalSlider_FramesRange"/>
          </item>
          <item>
           <widget class="QPushButton" name="PushButton_ClearProfiles2D">
@@ -373,35 +366,35 @@
         </layout>
        </item>
        <item row="2" column="0">
-        <widget class="ctkCollapsibleButton" name="CollapsibleButton">
+        <widget class="ctkCollapsibleButton" name="CollapsibleButton" native="true">
          <property name="sizePolicy">
           <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
            <horstretch>0</horstretch>
            <verstretch>0</verstretch>
           </sizepolicy>
          </property>
-         <property name="text">
+         <property name="text" stdset="0">
           <string>Frame parameters</string>
          </property>
          <layout class="QVBoxLayout" name="verticalLayout_2">
           <item>
            <layout class="QGridLayout" name="gridLayout_3">
             <item row="1" column="1">
-             <widget class="ctkSliderWidget" name="SliderWidget_TimeFrameStep">
-              <property name="decimals">
+             <widget class="ctkSliderWidget" name="SliderWidget_TimeFrameStep" native="true">
+              <property name="decimals" stdset="0">
                <number>0</number>
               </property>
-              <property name="value">
+              <property name="value" stdset="0">
                <double>10.000000000000000</double>
               </property>
              </widget>
             </item>
             <item row="0" column="1">
-             <widget class="ctkSliderWidget" name="SliderWidget_TimeFrameMargin">
-              <property name="decimals">
+             <widget class="ctkSliderWidget" name="SliderWidget_TimeFrameMargin" native="true">
+              <property name="decimals" stdset="0">
                <number>0</number>
               </property>
-              <property name="value">
+              <property name="value" stdset="0">
                <double>10.000000000000000</double>
               </property>
              </widget>
@@ -424,14 +417,14 @@
              </widget>
             </item>
             <item row="2" column="1">
-             <widget class="ctkRangeWidget" name="RangeWidget_ChargeRange">
+             <widget class="ctkRangeWidget" name="RangeWidget_ChargeRange" native="true">
               <property name="enabled">
                <bool>false</bool>
               </property>
-              <property name="minimum">
+              <property name="minimum" stdset="0">
                <double>-10.000000000000000</double>
               </property>
-              <property name="suffix">
+              <property name="suffix" stdset="0">
                <string> pC</string>
               </property>
              </widget>
@@ -450,9 +443,6 @@
        </item>
        <item row="3" column="0">
         <spacer name="verticalSpacer">
-         <property name="orientation">
-          <enum>Qt::Orientation::Vertical</enum>
-         </property>
          <property name="sizeHint" stdset="0">
           <size>
            <width>20</width>
@@ -495,45 +485,45 @@
           </widget>
          </item>
          <item row="0" column="1">
-          <widget class="ctkRangeWidget" name="RangeWidget_ScanHomoHorizontal">
-           <property name="decimals">
+          <widget class="ctkRangeWidget" name="RangeWidget_ScanHomoHorizontal" native="true">
+           <property name="decimals" stdset="0">
             <number>0</number>
            </property>
-           <property name="minimum">
+           <property name="minimum" stdset="0">
             <double>-100.000000000000000</double>
            </property>
-           <property name="maximum">
+           <property name="maximum" stdset="0">
             <double>100.000000000000000</double>
            </property>
-           <property name="minimumValue">
+           <property name="minimumValue" stdset="0">
             <double>-86.000000000000000</double>
            </property>
-           <property name="maximumValue">
+           <property name="maximumValue" stdset="0">
             <double>86.000000000000000</double>
            </property>
-           <property name="suffix">
+           <property name="suffix" stdset="0">
             <string> mm</string>
            </property>
           </widget>
          </item>
          <item row="1" column="1">
-          <widget class="ctkRangeWidget" name="RangeWidget_ScanHomoVertical">
-           <property name="decimals">
+          <widget class="ctkRangeWidget" name="RangeWidget_ScanHomoVertical" native="true">
+           <property name="decimals" stdset="0">
             <number>0</number>
            </property>
-           <property name="minimum">
+           <property name="minimum" stdset="0">
             <double>-100.000000000000000</double>
            </property>
-           <property name="maximum">
+           <property name="maximum" stdset="0">
             <double>100.000000000000000</double>
            </property>
-           <property name="minimumValue">
+           <property name="minimumValue" stdset="0">
             <double>-86.000000000000000</double>
            </property>
-           <property name="maximumValue">
+           <property name="maximumValue" stdset="0">
             <double>86.000000000000000</double>
            </property>
-           <property name="suffix">
+           <property name="suffix" stdset="0">
             <string> mm</string>
            </property>
           </widget>
@@ -601,11 +591,8 @@
        </item>
        <item row="2" column="0">
         <spacer name="verticalSpacer_2">
-         <property name="orientation">
-          <enum>Qt::Orientation::Vertical</enum>
-         </property>
          <property name="sizeType">
-          <enum>QSizePolicy::Policy::MinimumExpanding</enum>
+          <enum>QSizePolicy::Fixed</enum>
          </property>
          <property name="sizeHint" stdset="0">
           <size>
@@ -628,14 +615,14 @@
           <widget class="QComboBox" name="ComboBox_Camera2"/>
          </item>
          <item row="3" column="1">
-          <widget class="ctkSliderWidget" name="SliderWidget_BeamPathIntegrationTime">
-           <property name="decimals">
+          <widget class="ctkSliderWidget" name="SliderWidget_BeamPathIntegrationTime" native="true">
+           <property name="decimals" stdset="0">
             <number>0</number>
            </property>
-           <property name="minimum">
+           <property name="minimum" stdset="0">
             <double>10.000000000000000</double>
            </property>
-           <property name="maximum">
+           <property name="maximum" stdset="0">
             <double>100.000000000000000</double>
            </property>
           </widget>
@@ -742,12 +729,6 @@
  </widget>
  <customwidgets>
   <customwidget>
-   <class>ctkCollapsibleButton</class>
-   <extends>QAbstractButton</extends>
-   <header>ctkCollapsibleButton.h</header>
-   <container>1</container>
-  </customwidget>
-  <customwidget>
    <class>ctkRangeWidget</class>
    <extends>QWidget</extends>
    <header>ctkRangeWidget.h</header>
@@ -779,6 +760,12 @@
    <class>TBeamTimeCanvasWidget</class>
    <extends>QWidget</extends>
    <header>TBeamTimeCanvasWidget.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>ctkCollapsibleButton</class>
+   <extends>QWidget</extends>
+   <header>ctkCollapsibleButton.h</header>
    <container>1</container>
   </customwidget>
  </customwidgets>

@@ -50,6 +50,7 @@
 #include <TTree.h>
 #include <TH1F.h>
 #include <TCanvas.h>
+#include <TApplication.h>
 #include <TF1.h>
 
 #include "FullCamera.h" /// Camera-1
@@ -268,6 +269,10 @@ MainWindow::closeEvent(QCloseEvent* event)
     }
 //    this->beamPathProfile.reset();
 
+    if (this->httpServer)
+    {
+      this->httpServer->SetTerminate();
+    }
     for (auto& cameraDialogPair : this->cameraDeviceProfilesMap)
     {
       AbstractCamera* camera = cameraDialogPair.first;
@@ -299,6 +304,7 @@ MainWindow::closeEvent(QCloseEvent* event)
 //      this->rootFile->Close();
     }
     event->accept();
+    gApplication->Terminate(0);
   }
   else
   {
@@ -1120,7 +1126,7 @@ bool MainWindow::loadSettings(QSettings *settings)
     QString hostPortString = host + QString(':') + QString::number(port);
     QByteArray bytesString = hostPortString.toLatin1();
     this->httpServer = std::shared_ptr< THttpServer >(new THttpServer(bytesString.data()));
-//    this->httpServer = std::shared_ptr< THttpServer >(new THttpServer("10.163.2.222:8080"));
+//    this->httpServer = std::shared_ptr< THttpServer >(new THttpServer("http:10.163.2.222:8080"));
   }
   return true;
 }

@@ -542,7 +542,6 @@ void CameraProfilesDialog::setCameraDevice(AbstractCamera* cam)
   d->padHorizontalProfile->Draw();
   d->padHorizontalProfile->cd();
 
-  qDebug() << Q_FUNC_INFO << ": Camera " << d->camera->getCameraData().ID;
   prof = d->camera->createProfile(CameraProfileType::PROFILE_HORIZONTAL, false);
   d->graphHorizontalProfile.reset(prof);
   d->graphHorizontalProfile->SetLineColor(kRed);
@@ -970,8 +969,8 @@ void CameraProfilesDialog::addBeamProfilesToServer(std::shared_ptr< THttpServer 
   const char* id_str = bytesStr.data();
   server->Register(id_str, d->padHorizontalProfile.get());
   server->Register(id_str, d->padVerticalProfile.get());
-///  server->Register(id_str, d->ui->RootCanvas_Current2D->getGridPad());
-///  server->Register(id_str, d->ui->RootCanvas_Integrated2D->getGridPad());
+  server->Register(id_str, d->ui->RootCanvas_Current2D->getGridPad());
+  server->Register(id_str, d->ui->RootCanvas_Integrated2D->getGridPad());
 //  server->Register(id_str, d->padPseudo2D.get());
 //  server->Register(id_str, d->padPseudoIntegral2D.get());
 

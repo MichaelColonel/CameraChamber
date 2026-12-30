@@ -401,6 +401,8 @@ void AbstractCamera::disconnect()
 
   if (d->commandPort->isOpen())
   {
+    // wait until acquisition is finished
+    // and then diactivate external acquisition
     QObject::disconnect(d->commandPort.data(), SIGNAL(readyRead()),
       this, SLOT(onCommandPortDataReady()));
     QObject::disconnect(d->commandPort.data(), SIGNAL(bytesWritten(qint64)),

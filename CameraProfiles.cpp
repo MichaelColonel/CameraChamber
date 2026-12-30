@@ -497,9 +497,9 @@ TLatex* CameraProfiles::createBeamPathTable(int timeStepMs, int totalSteps, QDat
 {
   Q_D(CameraProfiles);
 
-  constexpr int steps = 9;
+  constexpr int steps = 10;
   constexpr int stepInterval = 100;
-  constexpr std::array< double, steps > pos{.7, .65, .6, .55, .5, .45, .4, .35, .3};
+  constexpr std::array< double, steps > pos{.7, .65, .6, .55, .5, .45, .4, .35, .3, .25};
   //  constexpr int steps = 7;
   //  constexpr std::array< double, steps > pos{.7, .65, .6, .55, .5, .45, .4};
 
@@ -552,7 +552,7 @@ TLatex* CameraProfiles::createBeamPathTable(int timeStepMs, int totalSteps, QDat
     QString val4 = QObject::tr("%1").arg(6. * pBegin[3], 5, 'f', 1, QChar(' '));
 
     latexTable->DrawLatex(.0, pos[step], integrTime.toLatin1().data());
-    qDebug() << Q_FUNC_INFO << "Profile data: " << pBegin[0] << pBegin[1] << pBegin[2] << pBegin[3];
+//    qDebug() << Q_FUNC_INFO << "Profile data: " << pBegin[0] << pBegin[1] << pBegin[2] << pBegin[3];
     if (pBegin[2] >= 0. && pBegin[3] >= 0. && profilesAreWithBeam)
     {
       latexTable->DrawLatex(.3, pos[step], val1.toLatin1().data());
@@ -562,7 +562,7 @@ TLatex* CameraProfiles::createBeamPathTable(int timeStepMs, int totalSteps, QDat
     }
     else
     {
-      const QString NoBeamStr("NB");
+      const QString NoBeamStr("**");
       latexTable->DrawLatex(.3, pos[step], NoBeamStr.toLatin1().data());
       latexTable->DrawLatex(.5, pos[step], NoBeamStr.toLatin1().data());
       latexTable->DrawLatex(.7, pos[step], NoBeamStr.toLatin1().data());
